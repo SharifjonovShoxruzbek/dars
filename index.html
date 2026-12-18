@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT PARK — Onlayn Test va Sertifikatlash Platformasi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo" onclick="goHome()">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="10" fill="#7DBA28"/>
+                    <path d="M12 13H16V27H12V13Z" fill="white"/>
+                    <path d="M19 13H29V17H26V27H22V17H19V13Z" fill="white"/>
+                </svg>
+                <div class="logo-text">
+                    <span>IT PARK</span>
+                    <small>Academy & Certification</small>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#" onclick="goHome()">Bosh sahifa</a>
+                <a href="#tracks" onclick="goHome()">Yo'nalishlar</a>
+                <a href="#about">Biz haqimizda</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Bosh sahifa (Hero + Yo'nalishlar) -->
+    <main id="home-section">
+        <section class="hero">
+            <div class="container hero-content">
+                <span class="badge">Rasmiy Onlayn Sinov Platformasi</span>
+                <h1>Bilimingizni sinang va <span>IT PARK</span> sertifikatiga ega bo'ling!</h1>
+                <p>Frontend, Backend va Kompyuter savodxonligi yo'nalishlari bo'yicha 30 tadan professional test savollarini yeching va natijangizga ko'ra darhol shaxsiy sertifikatni qo'lga kiriting.</p>
+                <a href="#tracks" class="btn btn-primary">Testni boshlash</a>
+            </div>
+        </section>
+
+        <section id="tracks" class="tracks container">
+            <h2 class="section-title">Sohani tanlang</h2>
+            <p class="section-subtitle">Har bir bo'limda 30 tadan saralangan test savollari mavjud</p>
+            
+            <div class="cards-grid">
+                <!-- Frontend Card -->
+                <div class="card">
+                    <div class="card-icon frontend-bg">&lt;/&gt;</div>
+                    <h3>Frontend Dasturlash</h3>
+                    <p>HTML5, CSS3, Flexbox, Grid, JavaScript (ES6+), DOM va zamonaviy veb texnologiyalar bo'yicha 30 ta test.</p>
+                    <div class="card-meta">
+                        <span>⏱ Vaqt: 30 daqiqa</span>
+                        <span>📝 30 ta savol</span>
+                    </div>
+                    <button class="btn btn-outline" onclick="openNameModal('frontend')">Testni boshlash</button>
+                </div>
+
+                <!-- Backend Card -->
+                <div class="card">
+                    <div class="card-icon backend-bg">{ }</div>
+                    <h3>Backend Dasturlash</h3>
+                    <p>Node.js, Python, SQL, REST API, HTTP metodlar, xavfsizlik va server arxitekturasi bo'yicha 30 ta test.</p>
+                    <div class="card-meta">
+                        <span>⏱ Vaqt: 30 daqiqa</span>
+                        <span>📝 30 ta savol</span>
+                    </div>
+                    <button class="btn btn-outline" onclick="openNameModal('backend')">Testni boshlash</button>
+                </div>
+
+                <!-- Savodxonlik Card -->
+                <div class="card">
+                    <div class="card-icon literacy-bg">💻</div>
+                    <h3>Kompyuter Savodxonligi</h3>
+                    <p>Windows, Microsoft Office (Word, Excel), internet xavfsizligi va klaviatura tezkor tugmalari bo'yicha 30 ta test.</p>
+                    <div class="card-meta">
+                        <span>⏱ Vaqt: 30 daqiqa</span>
+                        <span>📝 30 ta savol</span>
+                    </div>
+                    <button class="btn btn-outline" onclick="openNameModal('literacy')">Testni boshlash</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about container">
+            <div class="about-box">
+                <h2>Qanday ishlaydi?</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <h4>Yo'nalish tanlang</h4>
+                        <p>O'zingizga qulay bo'lgan sohani tanlab, ism-familiyangizni kiriting.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <h4>30 ta savolga javob bering</h4>
+                        <p>Savollarga diqqat bilan javob bering. Har bir savol uchun 1 ball beriladi.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <h4>Sertifikat oling</h4>
+                        <p>Test tugagach, natijangiz asosida IT PARK sertifikatini PDF qilib yuklab oling.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Ism kiritish modali -->
+    <div id="name-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Sertifikat uchun ma'lumot</h3>
+            <p>Test yakunida beriladigan sertifikatda ko'rinishi uchun ism va familiyangizni kiriting:</p>
+            <input type="text" id="student-name" placeholder="Masalan: Jasur Alimov" required>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeNameModal()">Bekor qilish</button>
+                <button class="btn btn-primary" onclick="startQuiz()">Boshlash</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test oynasi -->
+    <section id="quiz-section" class="container hidden">
+        <div class="quiz-box">
+            <div class="quiz-header">
+                <div>
+                    <span id="quiz-category-badge" class="badge">Yo'nalish</span>
+                    <h2 id="quiz-progress-text">Savol 1 / 30</h2>
+                </div>
+                <div class="timer" id="quiz-timer">30:00</div>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div class="question-container">
+                <h3 id="question-text">Savol matni shu yerda chiqadi</h3>
+                <div id="options-container" class="options-grid">
+                    <!-- Variantlar JS orqali qo'shiladi -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button class="btn btn-secondary" onclick="goHome()">Chiqish</button>
+                <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()" disabled>Keyingi savol</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Natija va Sertifikat oynasi -->
+    <section id="result-section" class="container hidden">
+        <div class="result-header">
+            <h2>Test yakunlandi!</h2>
+            <p id="result-summary">Siz 30 ta savoldan 25 tasiga to'g'ri javob berdingiz (83%)</p>
+            <div class="result-actions">
+                <button class="btn btn-primary" onclick="printCertificate()">🖨 Sertifikatni chop etish / PDF saqlash</button>
+                <button class="btn btn-secondary" onclick="goHome()">Bosh sahifaga qaytish</button>
+            </div>
+        </div>
+
+        <!-- Sertifikat dizayni -->
+        <div class="certificate-wrapper">
+            <div class="certificate" id="certificate">
+                <div class="cert-border">
+                    <div class="cert-top">
+                        <div class="cert-logo">
+                            <svg width="48" height="48" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="40" height="40" rx="10" fill="#7DBA28"/>
+                                <path d="M12 13H16V27H12V13Z" fill="white"/>
+                                <path d="M19 13H29V17H26V27H22V17H19V13Z" fill="white"/>
+                            </svg>
+                            <span>IT PARK</span>
+                        </div>
+                        <div class="cert-id" id="cert-id">ID: ITP-2026-0001</div>
+                    </div>
+
+                    <div class="cert-body">
+                        <h4>SERTIFIKAT</h4>
+                        <p class="cert-subtitle">Ushbu sertifikat quyidagi ishtirokchiga beriladi:</p>
+                        <h1 id="cert-student-name">Jasur Alimov</h1>
+                        <div class="cert-line"></div>
+                        <p class="cert-text">
+                            <strong id="cert-track-name">Frontend Dasturlash</strong> yo'nalishi bo'yicha 
+                            <strong>IT PARK</strong> onlayn malaka oshirish sinovidan muvaffaqiyatli o'tib, 
+                            <strong id="cert-score">30 / 30 (100%)</strong> natija ko'rsatganligi uchun taqdirlanadi.
+                        </p>
+                    </div>
+
+                    <div class="cert-footer">
+                        <div class="cert-sign">
+                            <p id="cert-date">18.12.2026</p>
+                            <span>Berilgan sana</span>
+                        </div>
+                        <div class="cert-stamp">
+                            <div class="stamp-circle">IT PARK<br>TASDIQLANDI</div>
+                        </div>
+                        <div class="cert-sign">
+                            <p class="signature">IT PARK Academy</p>
+                            <span>Rasmiy rahbariyat</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 IT PARK Academy. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
